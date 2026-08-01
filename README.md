@@ -1,11 +1,11 @@
-[README.md](https://github.com/user-attachments/files/30619727/README.md)
+[README (1).md](https://github.com/user-attachments/files/30619821/README.1.md)
 # Savorly 🍽️
 
 **Discover what to cook next.**
 
 Savorly is a recipe discovery web app — search recipes, cook with ingredients you already have, plan your week, and build a smart shopping list. Built with plain HTML, CSS, and JavaScript, with all data persisted locally in the browser (no backend required).
 
-![Savorly](https://img.shields.io/badge/status-demo-orange) ![No dependencies](https://img.shields.io/badge/dependencies-none-brightgreen) ![License](https://img.shields.io/badge/license-MIT-blue)
+![Savorly](https://img.shields.io/badge/status-demo-orange) ![No dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
 
 ---
 
@@ -125,8 +125,4 @@ The app is structured so this is a drop-in swap:
 
 Plain HTML, CSS, and JavaScript. No frameworks, no build tools, no dependencies. Fonts loaded from Google Fonts (Fraunces, Manrope, JetBrains Mono). Recipe images from Unsplash with emoji fallbacks if an image fails to load.
 
----
 
-## 📄 License
-
-MIT — free to use, modify, and build on for your own projects or portfolio.
