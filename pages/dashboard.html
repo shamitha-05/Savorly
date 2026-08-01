@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard — Savorly</title>
+<link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-root="../" data-page="dashboard">
+
+  <header id="site-header"></header>
+
+  <main>
+    <div class="page-header container">
+      <h1 id="dash-welcome">Welcome back 👋</h1>
+      <p>Here's what's cooking in your kitchen this week.</p>
+    </div>
+
+    <div class="container" style="padding-top:30px; padding-bottom:60px;">
+      <div class="stats-row">
+        <div class="stat-card"><strong id="stat-saved">0</strong><span>Recipes saved</span></div>
+        <div class="stat-card"><strong id="stat-planned">0</strong><span>Meals planned this week</span></div>
+        <div class="stat-card"><strong id="stat-cooked">0</strong><span>Recipes cooked</span></div>
+      </div>
+
+      <div class="dash-grid">
+        <div>
+          <div class="dash-panel">
+            <h3>Recommended for you</h3>
+            <div class="recipe-grid" id="dash-recommended" style="grid-template-columns:repeat(2,1fr);"></div>
+          </div>
+          <div class="dash-panel">
+            <h3>This week's meal plan</h3>
+            <div id="dash-plan-summary"></div>
+            <a class="btn btn-outline btn-sm" href="planner.html" style="margin-top:14px;">Open full planner →</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="dash-panel">
+            <h3>Recently viewed</h3>
+            <div id="dash-recent"></div>
+          </div>
+          <div class="dash-panel">
+            <h3>Favorite recipes</h3>
+            <div id="dash-favorites"></div>
+            <a class="btn btn-outline btn-sm" href="favorites.html" style="margin-top:14px;">See all favorites →</a>
+          </div>
+          <div class="dash-panel">
+            <h3>Shopping list</h3>
+            <p style="font-size:.88rem; color:var(--ink-soft);" id="dash-shopping-summary"></p>
+            <a class="btn btn-outline btn-sm" href="shopping.html" style="margin-top:14px;">Open shopping list →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    function recipeRow(r) {
+      return `<div class="mini-recipe-row">
+        <img src="${r.image}" alt="" onerror="this.src='https://images.unsplash.com/photo-1495521821757-a1efb6729352?w=200&q=60'" />
+        <a href="recipe.html?id=${r.id}"><strong>${r.name}</strong><small>${r.cuisine} · ${r.cookTime + r.prepTime} min</small></a>
+      </div>`;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const profile = Store.getProfile();
+      document.getElementById("dash-welcome").textContent = `Welcome back, ${profile.name.split(" ")[0]} 👋`;
+
+      const favIds = Store.getFavorites();
+      const favRecipes = RECIPES.filter((r) => favIds.includes(r.id));
+      document.getElementById("stat-saved").textContent = favRecipes.length;
+      document.getElementById("stat-cooked").textContent = profile.recipesCooked || 0;
+
+      const plan = Store.getPlanner();
+      let plannedCount = 0;
+      const planRows = [];
+      Store.DAYS.forEach((day) => Store.MEALS.forEach((meal) => {
+        const id = plan[day]?.[meal];
+        if (id) { plannedCount++; const r = RECIPES.find((x) => x.id === id); if (r) planRows.push(`<div class="mini-recipe-row"><img src="${r.image}" alt="" onerror="this.src='https://images.unsplash.com/photo-1495521821757-a1efb6729352?w=200&q=60'"/><span><strong>${day} ${meal}</strong><small>${r.name}</small></span></div>`); }
+      }));
+      document.getElementById("stat-planned").textContent = plannedCount;
+      document.getElementById("dash-plan-summary").innerHTML = planRows.length ? planRows.slice(0, 5).join("") : `<p style="color:var(--ink-soft); font-size:.87rem;">No meals planned yet.</p>`;
+
+      // Recommended: match favorite cuisines / dietary prefs, exclude already favorited
+      let recommended = RECIPES.filter((r) => !favIds.includes(r.id) && (profile.favoriteCuisines.includes(r.cuisine) || profile.dietaryPreferences.some((d) => r.dietary.includes(d))));
+      if (!recommended.length) recommended = RECIPES.filter((r) => !favIds.includes(r.id));
+      recommended = [...recommended].sort((a, b) => b.rating - a.rating).slice(0, 4);
+      document.getElementById("dash-recommended").innerHTML = recommended.map(recipeCard).join("");
+      wireFavButtons(document.getElementById("dash-recommended"));
+
+      // Recently viewed
+      const recentIds = Store.getRecent();
+      const recentRecipes = recentIds.map((id) => RECIPES.find((r) => r.id === id)).filter(Boolean);
+      document.getElementById("dash-recent").innerHTML = recentRecipes.length ? recentRecipes.slice(0, 5).map(recipeRow).join("") : `<p style="color:var(--ink-soft); font-size:.87rem;">Recipes you view will show up here.</p>`;
+
+      // Favorites mini list
+      document.getElementById("dash-favorites").innerHTML = favRecipes.length ? favRecipes.slice(0, 5).map(recipeRow).join("") : `<p style="color:var(--ink-soft); font-size:.87rem;">Nothing saved yet — tap the heart on any recipe.</p>`;
+
+      // Shopping summary
+      const shopping = Store.getShopping();
+      const remaining = shopping.filter((i) => !i.purchased).length;
+      document.getElementById("dash-shopping-summary").textContent = shopping.length
+        ? `${remaining} of ${shopping.length} items left to buy.`
+        : "Your shopping list is empty.";
+    });
+  </script>
+</body>
+</html>

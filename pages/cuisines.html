@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cuisines — Savorly</title>
+<link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-root="../" data-page="cuisines">
+
+  <header id="site-header"></header>
+
+  <main>
+    <div class="page-header container">
+      <h1>Explore cuisines</h1>
+      <p>Nine culinary traditions, forty recipes. Pick a cuisine to dive into its most popular dishes.</p>
+    </div>
+
+    <div class="container" style="padding-top:30px;">
+      <div class="cuisine-grid" id="cuisine-explorer-grid"></div>
+    </div>
+
+    <section class="container" id="cuisine-detail" style="display:none; padding-top:56px;">
+      <div class="section-heading">
+        <div>
+          <h2 id="cuisine-detail-title"></h2>
+          <p class="section-sub" id="cuisine-detail-desc"></p>
+        </div>
+        <button class="btn btn-ghost" id="cuisine-detail-close" type="button">✕ Close</button>
+      </div>
+      <div class="recipe-grid" id="cuisine-detail-grid"></div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    function renderCuisineGrid() {
+      document.getElementById("cuisine-explorer-grid").innerHTML = CUISINES.map((c) => {
+        const count = RECIPES.filter((r) => r.cuisine === c.name).length;
+        return `
+        <button type="button" class="cuisine-card" data-cuisine="${c.name}" style="text-align:left; width:100%;">
+          <img src="${c.image}" alt="${c.name} cuisine" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1495521821757-a1efb6729352?w=700&q=80'" />
+          <div class="cuisine-card__scrim"></div>
+          <div class="cuisine-card__label">
+            <h3>${c.name}</h3>
+            <p>${c.description}</p>
+            <span class="cuisine-card__count">${count} recipes · Popular: ${c.dishes.join(", ")}</span>
+          </div>
+        </button>`;
+      }).join("");
+    }
+
+    function showCuisine(name) {
+      const cuisine = CUISINES.find((c) => c.name === name);
+      if (!cuisine) return;
+      document.getElementById("cuisine-detail-title").textContent = cuisine.name + " recipes";
+      document.getElementById("cuisine-detail-desc").textContent = cuisine.description;
+      const recipes = RECIPES.filter((r) => r.cuisine === name);
+      document.getElementById("cuisine-detail-grid").innerHTML = recipes.length
+        ? recipes.map(recipeCard).join("")
+        : `<div class="empty-state" style="grid-column:1/-1;"><div class="glyph">🍽️</div><h3>No recipes yet for ${name}</h3></div>`;
+      document.getElementById("cuisine-detail").style.display = "block";
+      wireFavButtons(document.getElementById("cuisine-detail-grid"));
+      document.getElementById("cuisine-detail").scrollIntoView({ behavior: "smooth", block: "start" });
+      history.replaceState(null, "", `cuisines.html?cuisine=${encodeURIComponent(name)}`);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderCuisineGrid();
+      document.getElementById("cuisine-explorer-grid").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-cuisine]");
+        if (btn) showCuisine(btn.dataset.cuisine);
+      });
+      document.getElementById("cuisine-detail-close").addEventListener("click", () => {
+        document.getElementById("cuisine-detail").style.display = "none";
+        history.replaceState(null, "", "cuisines.html");
+      });
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("cuisine")) showCuisine(params.get("cuisine"));
+    });
+  </script>
+</body>
+</html>

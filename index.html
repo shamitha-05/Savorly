@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Savorly — Discover what to cook next.</title>
+<meta name="description" content="Savorly helps you discover recipes, cook with what you already have, plan your week and build a smart shopping list." />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-root="" data-page="home">
+
+  <header id="site-header"></header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow hero-eyebrow">✦ Savorly</span>
+          <h1>What are you <em>craving</em> today?</h1>
+          <p class="lede">Discover delicious recipes, explore new cuisines, and turn the ingredients you already have into something amazing.</p>
+
+          <form class="hero-search" id="hero-search-form" role="search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <label for="hero-search-input" class="visually-hidden">Search recipes, ingredients, or cuisines</label>
+            <input id="hero-search-input" type="search" placeholder="Search recipes, ingredients, or cuisines..." autocomplete="off" />
+            <button type="submit" class="btn btn-primary btn-sm">Search</button>
+          </form>
+
+          <div class="hero-actions">
+            <a href="pages/recipes.html" class="btn btn-accent">Explore Recipes</a>
+            <a href="pages/cook.html" class="btn btn-outline">Cook With What I Have</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <svg class="steam" viewBox="0 0 60 90" style="left:38%;">
+            <path class="s1" d="M10 80 C 0 65, 20 55, 10 40" />
+            <path class="s2" d="M30 80 C 20 65, 40 55, 30 40" />
+            <path class="s3" d="M50 80 C 40 65, 60 55, 50 40" />
+          </svg>
+          <div class="hero-ring"></div>
+          <div class="hero-plate">
+            <img src="https://images.unsplash.com/photo-1543339308-43e59d6b73a6?w=800&q=80" alt="A steaming bowl of mac and cheese fresh off the stove" />
+          </div>
+          <div class="hero-badge hero-badge--top"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9L22 10l-5.5 5 1.5 7-6-3.6L6 22l1.5-7L2 10l7.1-1.1z"/></svg> 4.9 rated</div>
+          <div class="hero-badge hero-badge--bottom">⏱ 40 recipes, 9 cuisines</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="container" aria-labelledby="cat-heading">
+      <div class="section-heading">
+        <h2 id="cat-heading">Popular categories</h2>
+        <a class="see-all" href="pages/recipes.html">Browse all recipes →</a>
+      </div>
+      <div class="cat-grid" id="category-grid"></div>
+    </section>
+
+    <!-- TRENDING -->
+    <section class="container" aria-labelledby="trend-heading">
+      <div class="section-heading">
+        <div>
+          <h2 id="trend-heading">Trending recipes</h2>
+          <p class="section-sub">What everyone on Savorly is cooking this week.</p>
+        </div>
+        <a class="see-all" href="pages/recipes.html?sort=popular">See all →</a>
+      </div>
+      <div class="recipe-grid" id="trending-grid"></div>
+    </section>
+
+    <!-- QUICK & EASY -->
+    <section class="container" aria-labelledby="quick-heading">
+      <div class="section-heading">
+        <div>
+          <h2 id="quick-heading">Quick &amp; easy</h2>
+          <p class="section-sub">On the table in 30 minutes or less.</p>
+        </div>
+        <a class="see-all" href="pages/recipes.html?time=30">See all →</a>
+      </div>
+      <div class="recipe-grid" id="quick-grid"></div>
+    </section>
+
+    <!-- SURPRISE ME -->
+    <section class="container">
+      <div class="surprise-band">
+        <div>
+          <span class="eyebrow">Can't decide?</span>
+          <h2>Let Savorly pick for you 🎲</h2>
+          <p class="section-sub">One click, one recipe, zero decision fatigue.</p>
+        </div>
+        <button class="btn btn-primary" id="surprise-btn" type="button">
+          <span class="dice" id="surprise-dice">🎲</span> Surprise Me
+        </button>
+      </div>
+    </section>
+
+    <!-- CUISINES -->
+    <section class="container" aria-labelledby="cuisine-heading">
+      <div class="section-heading">
+        <div>
+          <h2 id="cuisine-heading">Explore cuisines</h2>
+          <p class="section-sub">Travel the world, one dinner at a time.</p>
+        </div>
+        <a class="see-all" href="pages/cuisines.html">All cuisines →</a>
+      </div>
+      <div class="cuisine-grid" id="cuisine-grid"></div>
+    </section>
+
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

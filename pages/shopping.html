@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shopping List — Savorly</title>
+<link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-root="../" data-page="shopping">
+
+  <header id="site-header"></header>
+
+  <main>
+    <div class="page-header container">
+      <h1>Shopping list</h1>
+      <p>Everything you need to buy, organized by aisle. Add items manually or pull them straight from any recipe or your meal plan.</p>
+    </div>
+
+    <div class="container" style="padding-top:30px; padding-bottom:60px;">
+      <div class="shopping-layout">
+        <div>
+          <form class="shopping-add" id="shopping-add-form">
+            <label for="shopping-add-input" class="visually-hidden">Add an item</label>
+            <input id="shopping-add-input" type="text" placeholder="Add an item, e.g. olive oil..." autocomplete="off" />
+            <button class="btn btn-accent" type="submit">Add</button>
+          </form>
+
+          <div id="shopping-categories"></div>
+        </div>
+
+        <aside class="shopping-summary">
+          <span class="eyebrow">Progress</span>
+          <div class="big-stat" id="shopping-remaining">0</div>
+          <p style="color:var(--ink-soft); font-size:.85rem;">items left to buy</p>
+          <div class="progress-track"><div class="progress-fill" id="shopping-progress" style="width:0%;"></div></div>
+          <button class="btn btn-outline btn-block" id="clear-purchased-btn" type="button">Clear purchased items</button>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/shopping.js"></script>
+</body>
+</html>

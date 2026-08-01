@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Profile — Savorly</title>
+<link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-root="../" data-page="profile">
+
+  <header id="site-header"></header>
+
+  <main>
+    <div class="page-header container">
+      <h1>Your profile</h1>
+      <p>Tell Savorly how you like to cook — it shapes what we recommend on your dashboard.</p>
+    </div>
+
+    <div class="container" style="padding-top:30px; padding-bottom:60px;">
+      <div class="profile-layout">
+        <aside class="profile-card">
+          <div class="avatar" id="profile-avatar">G</div>
+          <h3 id="profile-name-display" style="font-size:1.15rem;">Guest Cook</h3>
+          <p style="color:var(--ink-soft); font-size:.85rem; margin-top:4px;" id="profile-tagline">Home cook</p>
+          <div style="display:flex; justify-content:center; gap:22px; margin-top:20px; padding-top:18px; border-top:1px solid var(--line-soft);">
+            <div><strong style="display:block; font-family:var(--font-display); font-size:1.3rem;" id="profile-fav-count">0</strong><span style="font-size:.72rem; color:var(--ink-soft);">Favorites</span></div>
+            <div><strong style="display:block; font-family:var(--font-display); font-size:1.3rem;" id="profile-cooked-count">0</strong><span style="font-size:.72rem; color:var(--ink-soft);">Cooked</span></div>
+          </div>
+        </aside>
+
+        <div>
+          <form id="profile-form">
+            <div class="form-card">
+              <h3>Basic info</h3>
+              <div class="field">
+                <label for="profile-name">Name</label>
+                <input id="profile-name" type="text" />
+              </div>
+              <div class="field">
+                <label for="profile-cooking-pref">Preferred cooking difficulty</label>
+                <select id="profile-cooking-pref">
+                  <option>Easy</option><option>Medium</option><option>Hard</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <h3>Favorite cuisines</h3>
+              <div class="checkbox-grid" id="profile-cuisines"></div>
+            </div>
+
+            <div class="form-card">
+              <h3>Dietary preferences</h3>
+              <div class="checkbox-grid" id="profile-dietary">
+                <label class="checkline"><input type="checkbox" value="Vegetarian" /> Vegetarian</label>
+                <label class="checkline"><input type="checkbox" value="Vegan" /> Vegan</label>
+                <label class="checkline"><input type="checkbox" value="Gluten-Free" /> Gluten-Free</label>
+                <label class="checkline"><input type="checkbox" value="Dairy-Free" /> Dairy-Free</label>
+                <label class="checkline"><input type="checkbox" value="Healthy Meals" /> High-Protein</label>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Save preferences</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    function loadProfile() {
+      const profile = Store.getProfile();
+      document.getElementById("profile-name").value = profile.name;
+      document.getElementById("profile-name-display").textContent = profile.name;
+      document.getElementById("profile-avatar").textContent = (profile.name || "G").trim()[0].toUpperCase();
+      document.getElementById("profile-cooking-pref").value = profile.cookingPreference;
+      document.getElementById("profile-tagline").textContent = `Prefers ${profile.cookingPreference.toLowerCase()} recipes`;
+      document.getElementById("profile-fav-count").textContent = Store.getFavorites().length;
+      document.getElementById("profile-cooked-count").textContent = profile.recipesCooked || 0;
+
+      const cuisineBox = document.getElementById("profile-cuisines");
+      cuisineBox.innerHTML = CUISINES.map((c) => `<label class="checkline"><input type="checkbox" value="${c.name}" ${profile.favoriteCuisines.includes(c.name) ? "checked" : ""} /> ${c.name}</label>`).join("");
+
+      document.querySelectorAll("#profile-dietary input").forEach((cb) => { cb.checked = profile.dietaryPreferences.includes(cb.value); });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadProfile();
+      document.getElementById("profile-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const profile = Store.getProfile();
+        profile.name = document.getElementById("profile-name").value.trim() || "Guest Cook";
+        profile.cookingPreference = document.getElementById("profile-cooking-pref").value;
+        profile.favoriteCuisines = [...document.querySelectorAll("#profile-cuisines input:checked")].map((c) => c.value);
+        profile.dietaryPreferences = [...document.querySelectorAll("#profile-dietary input:checked")].map((c) => c.value);
+        Store.saveProfile(profile);
+        loadProfile();
+        toast("Preferences saved", { icon: "✓" });
+      });
+    });
+  </script>
+</body>
+</html>

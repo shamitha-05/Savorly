@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Recipes — Savorly</title>
+<link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-root="../" data-page="recipes">
+
+  <header id="site-header"></header>
+
+  <main>
+    <div class="page-header container">
+      <h1>Find your next recipe</h1>
+      <p>Search by name, ingredient or cuisine, then narrow things down with filters.</p>
+    </div>
+
+    <div class="container" style="padding-top:34px;">
+      <div class="search-layout">
+
+        <aside class="filters" aria-label="Filters">
+          <h3>Filters</h3>
+
+          <div class="filter-group">
+            <h4>Cooking time</h4>
+            <div class="pill-row" id="filter-time">
+              <button type="button" class="pill-toggle" data-time="15">Under 15 min</button>
+              <button type="button" class="pill-toggle" data-time="30">Under 30 min</button>
+              <button type="button" class="pill-toggle" data-time="45">Under 45 min</button>
+              <button type="button" class="pill-toggle" data-time="60">Under 1 hour</button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h4>Difficulty</h4>
+            <div class="filter-options" id="filter-difficulty">
+              <label class="checkline"><input type="checkbox" value="Easy" /> Easy</label>
+              <label class="checkline"><input type="checkbox" value="Medium" /> Medium</label>
+              <label class="checkline"><input type="checkbox" value="Hard" /> Hard</label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h4>Cuisine</h4>
+            <div class="filter-options" id="filter-cuisine"></div>
+          </div>
+
+          <div class="filter-group">
+            <h4>Category</h4>
+            <div class="filter-options" id="filter-category"></div>
+          </div>
+
+          <div class="filter-group">
+            <h4>Dietary</h4>
+            <div class="filter-options" id="filter-dietary">
+              <label class="checkline"><input type="checkbox" value="Vegetarian" /> Vegetarian</label>
+              <label class="checkline"><input type="checkbox" value="Vegan" /> Vegan</label>
+              <label class="checkline"><input type="checkbox" value="Gluten-Free" /> Gluten-Free</label>
+              <label class="checkline"><input type="checkbox" value="Healthy Meals" /> High-Protein / Healthy</label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h4>Minimum rating</h4>
+            <div class="pill-row" id="filter-rating">
+              <button type="button" class="pill-toggle" data-rating="4">4.0+</button>
+              <button type="button" class="pill-toggle" data-rating="4.5">4.5+</button>
+            </div>
+          </div>
+
+          <button class="btn btn-ghost btn-sm" id="clear-filters" type="button" style="margin-top:4px;">Clear all filters</button>
+        </aside>
+
+        <div>
+          <div class="ingredient-input" style="margin-bottom:22px; padding:16px 22px;">
+            <form id="search-form" style="display:flex; gap:10px;" role="search">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; align-self:center; color:var(--ink-soft);"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <label for="search-input" class="visually-hidden">Search recipes</label>
+              <input id="search-input" type="search" placeholder="Search recipes, ingredients, or cuisines..." autocomplete="off" />
+              <button class="btn btn-accent btn-sm" type="submit">Search</button>
+            </form>
+          </div>
+
+          <div class="active-filters" id="active-filters"></div>
+
+          <div class="results-bar">
+            <p class="results-count" id="results-count"></p>
+            <div class="sort-select">
+              <label for="sort-by" class="visually-hidden">Sort by</label>
+              <select id="sort-by">
+                <option value="popular">Most popular</option>
+                <option value="rated">Highest rated</option>
+                <option value="quick">Quickest</option>
+                <option value="newest">Newest</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="results-grid" class="recipe-grid"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/recipes.js"></script>
+</body>
+</html>

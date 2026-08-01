@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Meal Planner — Savorly</title>
+<link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-root="../" data-page="planner">
+
+  <header id="site-header"></header>
+
+  <main>
+    <div class="page-header container">
+      <h1>Weekly meal planner</h1>
+      <p>Plan breakfast, lunch and dinner for the week ahead. Scroll sideways on smaller screens.</p>
+    </div>
+
+    <div class="container" style="padding-top:30px; padding-bottom:60px;">
+      <div class="planner-scroll">
+        <div class="planner-grid" id="planner-grid"></div>
+      </div>
+
+      <div style="margin-top:30px; display:flex; gap:12px; flex-wrap:wrap;">
+        <button class="btn btn-accent" id="plan-shopping-btn" type="button">🛒 Add this week's ingredients to shopping list</button>
+        <button class="btn btn-outline" id="plan-clear-btn" type="button">Clear entire week</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Recipe picker modal -->
+  <div class="modal-backdrop" id="pick-modal" hidden>
+    <div class="modal">
+      <div class="modal-header" style="flex-direction:column; align-items:stretch;">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <h3 id="pick-modal-title" style="font-family:var(--font-display); font-size:1.1rem;">Choose a recipe</h3>
+          <button class="icon-btn" id="pick-modal-close" aria-label="Close">✕</button>
+        </div>
+        <input id="pick-modal-search" type="search" placeholder="Search recipes..." autocomplete="off" />
+      </div>
+      <div class="modal-body" id="pick-modal-body"></div>
+    </div>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/planner.js"></script>
+</body>
+</html>
